@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>接豆子</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e141b; overflow: hidden; }
+  /* 画面用 100% 而不是写死像素 —— 竖屏就不会留黑边 */
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #hint { position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
+          color: #8ed629; font: 14px/1.6 system-ui, sans-serif; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">A / D 移动 · J 接住掉下来的豆子</div>
+<script>
+// ── 这个例子演示开工包里说的几件事 ──────────────────────────
+//  · 零外部依赖:没有一个 http(s):// ,也没有 fetch
+//  · 键盘监听挂在 document 上(手机虚拟手柄的按键才收得到)
+//  · 键位用 contra 方案:A/D 移动 + J 动作
+//  · 存档用 localStorage
+//  · 提示自己画,不用 alert()
+const c = document.getElementById('c'), g = c.getContext('2d');
+let W = 0, H = 0;
+function fit() {
+  const r = devicePixelRatio || 1;
+  W = c.width = innerWidth * r; H = c.height = innerHeight * r;
+  g.setTransform(r, 0, 0, r, 0, 0);
+}
+addEventListener('resize', fit); fit();
+
+const keys = new Set();
+// 挂 document,不要挂 canvas
+document.addEventListener('keydown', e => keys.add(e.code));
+document.addEventListener('keyup',   e => keys.delete(e.code));
+
+let x = innerWidth / 2, beans = [], score = 0;
+let best = Number(localStorage.getItem('jiedouzi.best') || 0);
+
+function loop() {
+  const w = innerWidth, h = innerHeight;
+  if (keys.has('KeyA')) x -= 6;
+  if (keys.has('KeyD')) x += 6;
+  x = Math.max(20, Math.min(w - 20, x));
+  if (Math.random() < 0.03) beans.push({ x: Math.random() * w, y: -10 });
+  g.fillStyle = '#0e141b'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e8c34a';
+  beans = beans.filter(b => {
+    b.y += 3;
+    const caught = b.y > h - 40 && b.y < h - 10 && Math.abs(b.x - x) < 34;
+    if (caught) {
+      score++;
+      if (score > best) { best = score; localStorage.setItem('jiedouzi.best', best); }
+    }
+    if (!caught) { g.beginPath(); g.arc(b.x, b.y, 7, 0, 7); g.fill(); }
+    return !caught && b.y < h + 20;
+  });
+  g.fillStyle = keys.has('KeyJ') ? '#8ed629' : '#5c7e10';
+  g.fillRect(x - 34, h - 30, 68, 12);
+  g.fillStyle = '#c7d5e0';
+  g.font = '16px system-ui, sans-serif';
+  g.fillText('接住 ' + score + '　最好 ' + best, 14, 26);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

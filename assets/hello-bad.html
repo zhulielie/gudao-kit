@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>故意做坏的例子 —— 验收用</title>
+
+<!-- 这个文件是**故意**踩线的，用来验证 check.py 拦不拦得住。别照着它做。 -->
+
+<!-- 坏1：外部 CDN 脚本 -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<!-- 坏2：外部字体 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC">
+<style>
+  /* 坏3：CSS 里引外部图 */
+  body { background: url("https://example.com/bg.png"); }
+  @import url("https://example.com/more.css");
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- 坏4：问个人信息 -->
+<p>开始之前，请填写：</p>
+<input id="name" placeholder="你的真实姓名">
+<input id="school" placeholder="你的学校和班级">
+<input id="tel" placeholder="家长手机号">
+
+<!-- 坏5：站外链接 + 联系方式 -->
+<p>有问题加我微信 baozitower2026，或者去 <a href="https://example.com/blog">我的博客</a></p>
+
+<script>
+  // 坏6：运行时发请求
+  fetch('https://example.com/api/rank').then(r => r.json()).then(console.log);
+  const ws = new WebSocket('wss://example.com/live');
+
+  // 坏7：iframe 里用不了的弹窗
+  alert('欢迎！');
+
+  // 坏8：键盘监听挂在 canvas 上，手机手柄收不到
+  const canvas = document.getElementById('c');
+  canvas.addEventListener('keydown', e => console.log(e.code));
+</script>
+</body>
+</html>

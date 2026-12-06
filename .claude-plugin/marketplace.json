@@ -1,15 +1,20 @@
 {
   "name": "gudao-games",
-  "description": "鼓捣星球(gudao.games)官方:把做好的网页游戏或小工具发到站上,以及把发现和意见汇报给这个站",
+  "description": "鼓捣星球（https://gudao.games）官方创作者工具包（gudao-kit v2.0）：网页小游戏与学习工具本地沙箱自检、免密设备授权一键投稿、开源二创署名与站长意见箱",
   "owner": {
     "name": "鼓捣星球",
     "url": "https://gudao.games"
   },
   "plugins": [
     {
+      "name": "gudao-kit",
+      "source": "./plugins/gudao-submit",
+      "description": "鼓捣星球（gudao.games）官方创作者工具包与 AI Skill（v2.0.1）：静态自检、免密续期授权投稿、开源改编署名与意见箱。"
+    },
+    {
       "name": "gudao-submit",
       "source": "./plugins/gudao-submit",
-      "description": "做网页游戏或网页小工具并发布到鼓捣星球(gudao.games):离线自检、打包、投稿;也用来把发现、问题和意见汇报给这个站。Build and publish a browser game or web tool to Gudao Planet (gudao.games), and report findings or opinions back to the site."
+      "description": "兼容旧名 gudao-submit（已升级至 gudao-kit v2.0.1）。Build and publish browser games or web tools to Gudao Planet (gudao.games)."
     }
   ]
 }

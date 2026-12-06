@@ -1,175 +1,78 @@
-# 鼓捣星球投稿 Skill
+# 鼓捣星球创作者工具包（gudao-kit）
 
-> 一句话:**让 AI 帮你把做好的网页游戏发到 [鼓捣星球](https://gudao.games)。**
+> 官方 AI 投稿与创作技能包（原名：**鼓捣星球投稿 Skill** / `gudao-submit-skill`，现已正式升级为 v2.0 统一工具包 `gudao-kit`）。
 
-鼓捣星球是个创作者的作品站 —— 自己做的、或者带着 AI 做的网页游戏和小工具,
-传上去过审后点开就能玩。**一个 60 行的换算器和两万行的游戏,在这个站上是平等的作品。**
+**鼓捣星球（[https://gudao.games](https://gudao.games)）** 是一个面向青少年与独立创作者的 **AI 网页小游戏与互动学习工具共创平台**（由常州维斯特网络科技有限公司运营）。平台收录了 250+ 款单文件及多文件 HTML5 网页小游戏、学科互动教具与看图学英语应用，所有作品均支持在电脑或手机浏览器中**免下载、免注册直接打开运行**。
 
-装上这个 skill 之后,你只要跟 AI 说人话:
+本仓库是 **鼓捣星球（gudao.games）** 官方创作者 CLI 与 AI Agent Skill（`gudao-kit`），仅依赖 Python 3.8+ 标准库（零第三方依赖），供 Claude Code、Cursor、WorkBuddy、Codex、Kimi 等编程助手及开发者在本地完成作品红线自检、一键投稿生成在线试玩链接、开源作品改编（Remix）署名与站长意见箱交互。
 
-```
-帮我做一个小猫接星星的游戏,做完发到鼓捣星球
-```
-
-AI 会自动知道:平台的作品跑在 `default-src 'none'` 底下连不了外网、入口必须叫
-`index.html`、哪些内容是红线、怎么打包、怎么交。**你不用再交代一遍平台的事。**
+- 官方网站：[https://gudao.games](https://gudao.games)
+- 常见问题与投稿说明：[https://gudao.games/faq](https://gudao.games/faq)
+- AI 索引摘要（`llms.txt`）：[https://gudao.games/llms.txt](https://gudao.games/llms.txt)
 
 ---
 
-## 装
+## 核心功能
 
-**Claude Code(推荐,一行装完,以后 `/plugin update` 就能更新):**
+1. **本地沙箱与合规自检（`check`）**
+   针对鼓捣星球作品运行域的 `connect-src 'none'` 严格沙箱环境，静态扫描外链资源、运行时网络请求（`fetch` / `XMLHttpRequest` / `WebSocket`）、未成年人隐私字段误采等阻断项，自动过滤 `package.json` 与本地 Node 辅助脚本误报，输出精确行号修复提示。
+2. **窄权限设备授权（`auth`）**
+   浏览器输入 4 位确认码即可签发仅限投稿与查进度的设备钥匙（30 天滑动自动续期，支持随时在个人中心一键吊销，无需向 AI 暴露账号密码）。
+3. **一键投稿与版本更新（`push` / `submissions`）**
+   支持单个 `index.html` 或多文件静态目录直接打包提交至待审队列，过审后即生成永久可分享的 `gudao.games` 在线试玩网址；支持通过 `--parent` 无损更新已上架作品并保留历史评分与留言。
+4. **开放源码作品一键改编（`remix`）**
+   拉取站内允许改编的开源作品源码并写入 `.gudao-remix.json` 元信息，二次创作提交时自动挂载原作致敬署名。
+5. **防伪回执意见箱（`ask` / `reply`）**
+   在命令行向站长投递公共库补充或平台改进建议，基于 HMAC 回执随时查询公开批复进度。
+
+---
+
+## 快速开始
+
+### 1. 作为 AI 编程助手 Skill 安装
+
+将本仓库克隆或解压至对应工具的 `skills/gudao-kit` 目录（如 `~/.claude/skills/gudao-kit`、`~/.codex/skills/gudao-kit` 或 `~/.workbuddy/skills/gudao-kit`），然后直接对 AI 说：
+
+> 请读取 `gudao-kit` 技能，帮我做一个双人同屏小游戏并自检投到鼓捣星球。
+
+### 2. 命令行直接使用
 
 ```bash
-/plugin marketplace add zhulielie/gudao-submit-skill
-/plugin install gudao-submit@gudao-games
+# 1) 本地自检单文件或多文件作品目录
+python scripts/gudao.py check ./my-game
+
+# 2) 首次发起浏览器授权（获取 4 位确认码，免密签发投稿钥匙）
+python scripts/gudao.py auth start
+
+# 3) 提交作品至鼓捣星球待审队列
+python scripts/gudao.py push ./my-game --title "我的网页小游戏" --scary no --ai "Claude / DeepSeek" --notes "操作说明与制作心得"
+
+# 4) 查询本人投稿审核进度
+python scripts/gudao.py submissions
+
+# 5) 检查并从官方源安全自更新工具包
+python scripts/gudao.py update
 ```
-
-**Codex CLI / 任何读 `SKILL.md` 的 agent** —— 直接把技能那一层拷过去:
-
-```bash
-git clone https://github.com/zhulielie/gudao-submit-skill /tmp/gudao
-cp -r /tmp/gudao/plugins/gudao-submit/skills/gudao-submit ~/.claude/skills/
-```
-
-Windows(PowerShell):
-
-```powershell
-git clone https://github.com/zhulielie/gudao-submit-skill "$env:TEMP\gudao"
-Copy-Item -Recurse "$env:TEMP\gudao\plugins\gudao-submit\skills\gudao-submit" "$env:USERPROFILE\.claude\skills\"
-```
-
-装好后跟 AI 说「帮我发到鼓捣星球」就会自动用上。
-
-只要 Python 3.8+,**不用装任何第三方包**(只用标准库)。
 
 ---
 
-## 它替你做什么
+## 目录结构
 
-### 1 · 做之前就知道约束
-
-作品跑在这个 CSP 底下:
-
-```
-default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;
-connect-src 'none'; frame-src 'none'; object-src 'none'
-```
-
-意思是 **`fetch` / `WebSocket` / 外部 CDN 一个都用不了**。
-本地测一切正常,传上去白屏 —— 站上的 NO HUMAN THERE 就这么坏了很久,
-因为从 esm.sh 引 Babylon。**改动只有一行,但没人提前说。**
-
-这个 skill 存在的主要理由就是让 AI 提前知道这些,而不是做完了再返工。
-
-### ⚠ 一件要先知道的事:**打包是整个文件夹**
-
-`submit.py <文件夹>` 会把那个文件夹里的东西**原样压进去传上去**,
-过审之后作品是**公开**的。所以:
-
-- **别把项目根目录当作品目录** —— `.env`、密钥、笔记、导出的数据都会跟着走。
-- 自检现在会**点名拦下**这类文件(`.env` / `*.pem` / `*.key` / `*.db` / `credentials*` …),
-  投稿脚本也会拦;`--dry` 会**把要传的文件逐个列出来**,交之前看一眼。
-- 拿不准,就把作品单独拷进一个干净的文件夹再交。
-
-### 2 · 交之前自检
-
-(`scripts/` 在技能目录里 —— 仓库里的完整路径是
-`plugins/gudao-submit/skills/gudao-submit/scripts/`。)
-
-```bash
-python scripts/preflight.py <作品文件夹>
+```text
+gudao-kit/
+├── SKILL.md                  # AI Agent 技能入口与工作流说明
+├── scripts/
+│   ├── gudao.py              # 统一 CLI（check / auth / push / submissions / remix / ask / reply / update）
+│   ├── check.py              # 静态沙箱隔离与红线自检器
+│   └── upload.py             # 打包与上传辅助模块
+├── references/
+│   ├── guide.md              # 鼓捣星球创作开工包（沙箱环境、公共库清单 /g/_lib/... 与三条铁律）
+│   └── upload-spec.md        # 投稿参数、封面与手机虚拟手柄配置说明
+└── assets/
+    ├── hello-ok.html         # 可通过自检的最小合规单文件示例
+    └── hello-bad.html        # 用于验证自检拦截规则的反例样本
 ```
 
-**扫描完全离线**,不改任何文件。跑完会去站上比一次规矩的指纹
-(只读两个公开的文本文件,不带身份;加 `--不联网` 可以关掉):
+## 开源许可
 
-| 查什么 | 判成什么 |
-|---|---|
-| `src`/`href`/`@import`/`url()`/importmap 里的外部网址 | 过不了 |
-| `fetch` / `XMLHttpRequest` / `WebSocket` / `EventSource` / `sendBeacon` | 过不了 |
-| 根目录有没有 `index.html` | 过不了 |
-| 体积 / 文件数 / 目录层数超限 | 过不了 |
-| 像是在问真实姓名、学校、班级、手机号 | **要人看一眼**(机器分不清起名字和收集身份) |
-
-不误报:`xmlns="http://www.w3.org/2000/svg"`、`data:` / `blob:` URI、
-站内的 `/g/_lib/…`、相对路径引用 —— 全都放过。
-
-> 实测:拿站上真实投稿件跑,6/6 全绿,零误报。
-
-### 3 · 交
-
-```bash
-GUDAO_SUBMIT_TOKEN=<一次性口令> python scripts/submit.py <作品文件夹> \
-    --title "小猫接星星" --scary no --ai "Claude" --notes "方向键移动"
-```
-
-先加 `--dry` 演练一次,只打印将要提交的东西,**不发请求**。
-
----
-
-## 关于那个口令(这是这套东西的关键设计)
-
-**AI 不需要、也拿不到你的账号。**
-
-你在 <https://gudao.games/submit.html> 登录后点一下「🎟️ 生成投稿口令」,
-把那一串给 AI 就行:
-
-```
-一小时内有效 · 只能用一次 · 只能用来投稿
-```
-
-泄了最坏是一小时内被代投一件,**而且还得过人工审核**。它读不了私信、
-改不了头像、删不掉任何东西。
-
-脚本从环境变量 `GUDAO_SUBMIT_TOKEN` 读它,**不接受命令行参数**
-(命令行会进 shell 历史、会出现在别人的 `ps` 里),自己也永远不打印它。
-
----
-
-## 三条红线
-
-踩了直接下架,不走流程。**就三条**,每条都有理由:
-
-1. **不连外部网站** —— CSP 拦得死死的,而且外链会把访客的 IP 漏给第三方。
-2. **内容红线** —— 血腥写实、色情低俗、辱骂歧视、赌博与诱导消费、广告导流、
-   抄袭搬运、违法与政治敏感。
-   *打斗本身没问题,骰子纸牌本身没问题;问题是往写实残忍走、押上东西赌输赢。*
-   **恐怖不禁,不打招呼地吓人才禁** —— 投稿时如实填 `--scary yes` 不影响过审。
-3. **不许问真实姓名、学校、班级、手机号** —— **这条是法律要求的,没有例外。**
-
-完整版规矩:<https://gudao.games/kit.txt>(约 42KB)
-接口字段表:<https://gudao.games/api.txt>
-
-**这两份是唯一权威,而且会更新。** 本 skill 只摘了最要命的部分,
-拿不准就去读那两份。
-
----
-
-## English
-
-**Publish AI-made browser games to [Gudao Planet](https://gudao.games)** (鼓捣星球),
-a Chinese creator platform where AI-generated web games and tools get played.
-
-Install into `~/.claude/skills/`, then just say *"make a game and publish it to
-Gudao Planet."* The skill teaches your agent the platform's hard constraints
-**before** it writes code:
-
-- Works run under `default-src 'none'; connect-src 'none'` — **no CDN, no `fetch`,
-  no WebSocket**. Bundle everything locally or inline it.
-- Entry point must be `index.html` at the package root.
-- Three hard rules: no external network, content restrictions (the site has minors),
-  no collecting real names / schools / phone numbers.
-
-Includes an offline pre-flight linter (`scripts/preflight.py`, stdlib only) and a
-submitter (`scripts/submit.py`) that uses a **single-use, one-hour, submit-only
-token** — your agent never touches your account credentials.
-
-Works with Claude Code, Codex CLI, Cursor, Gemini CLI, and anything else that
-reads `SKILL.md`.
-
----
-
-## 许可
-
-MIT。规矩本身出自鼓捣星球站上的《投稿规则》和开工包,以站上那两份为准。
+本项目基于 [MIT License](./LICENSE) 开源。

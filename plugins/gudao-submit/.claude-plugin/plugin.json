@@ -1,13 +1,13 @@
 {
-  "name": "gudao-submit",
-  "description": "做网页游戏或网页小工具并发布到鼓捣星球(gudao.games):离线自检、打包、投稿;也用来把发现、问题和意见汇报给这个站。Build and publish a browser game or web tool to Gudao Planet (gudao.games), and report findings or opinions back to the site.",
-  "version": "1.3.1",
+  "name": "gudao-kit",
+  "description": "鼓捣星球（https://gudao.games）官方创作者工具包与 AI Skill（v2.0.1）：网页游戏与教学工具静态沙箱自检、免密设备授权投稿、开源作品改编与意见箱。",
+  "version": "2.0.1",
   "author": {
     "name": "鼓捣星球",
     "url": "https://gudao.games"
   },
-  "homepage": "https://gudao.games/kit.txt",
-  "repository": "https://github.com/zhulielie/gudao-submit-skill",
+  "homepage": "https://gudao.games",
+  "repository": "https://github.com/zhulielie/gudao-kit",
   "license": "MIT",
   "keywords": [
     "game",
@@ -15,6 +15,7 @@
     "publishing",
     "html5",
     "chinese",
-    "gudao"
+    "gudao",
+    "gudao-games"
   ]
 }
