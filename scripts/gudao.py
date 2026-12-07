@@ -35,7 +35,7 @@ import webbrowser
 import zipfile
 from pathlib import Path
 
-KIT_VERSION = "2.0.1"
+KIT_VERSION = "2.0.2"
 DEFAULT_SERVER = "https://gudao.games"
 
 KIT_ALLOWED_FILES = (

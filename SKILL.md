@@ -1,7 +1,7 @@
 ---
 name: gudao-kit
 description: 为鼓捣星球（gudao.games）创作、自检、改编、投稿网页小游戏与学习工具，支持浏览器一键签发自动续期投稿钥匙、查询审核进度与意见箱站长回复。当用户提到鼓捣星球、gudao.games、想做网页小游戏投上站、改编站上作品或给站长提意见时使用。
-version: 2.0.1
+version: 2.0.2
 agent_created: true
 ---
 
@@ -19,6 +19,9 @@ agent_created: true
   2. **内容红线**：严禁写实血腥暴力、色情低俗、辱骂歧视、赌博诱导消费、站外导流二维码/联系方式、自绘中国地图。氛围恐怖作品允许投稿，但必须如实传 `--scary yes`。
   3. **保护未成年人隐私**：严禁询问真实姓名、学校、班级、手机号、住址。本地存档统一使用带作品前缀的 `localStorage` 键名。
 - **六个运行事实**：禁用 `alert/confirm/prompt`（请自绘提示层）；键盘监听挂在 `window` 或 `document` 上以兼容手机虚拟手柄；多文件工程最外层必须直接是 `index.html`。
+- **两份可选进阶锦囊（按需选读，不作为 `check` 硬门禁）**：
+  - `references/feel-audio-3d-recipes.md`：三档打击反馈与切屏防卡键、零外链 WebAudio 分层合成音效/循环 BGM、Three.js 零 `.glb` 程序化生物骨骼动画公式表。
+  - `references/portrait-and-review-rubric.md`：9:16 竖屏单手拇指热区、满密度 HUD 自查及站内「AI 大比拼」7 项体验评测标尺。
 
 ## 2. 标准工作流（统一使用 `scripts/gudao.py`）
 

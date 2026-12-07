@@ -66,8 +66,11 @@ gudao-kit/
 │   ├── check.py              # 静态沙箱隔离与红线自检器
 │   └── upload.py             # 打包与上传辅助模块
 ├── references/
-│   ├── guide.md              # 鼓捣星球创作开工包（沙箱环境、公共库清单 /g/_lib/... 与三条铁律）
-│   └── upload-spec.md        # 投稿参数、封面与手机虚拟手柄配置说明
+│   ├── guide.md                      # 鼓捣星球创作开工包（沙箱环境、公共库清单 /g/_lib/... 与三条铁律）
+│   ├── upload-spec.md                # 投稿参数、封面与手机虚拟手柄配置说明
+│   ├── feel-audio-3d-recipes.md      # 可选锦囊：打击手感、纯代码 WebAudio 音效/BGM 与 Three.js 程序化骨骼动画
+│   ├── portrait-and-review-rubric.md # 可选锦囊：9:16 竖屏单手热区与站内「AI 大比拼」体验评测标尺
+│   └── LICENSE-APACHE-2.0.txt        # 上述两份精炼锦囊所依据的 Apache-2.0 协议全文
 └── assets/
     ├── hello-ok.html         # 可通过自检的最小合规单文件示例
     └── hello-bad.html        # 用于验证自检拦截规则的反例样本
@@ -75,4 +78,4 @@ gudao-kit/
 
 ## 开源许可
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目主体代码与文档基于 [MIT License](./LICENSE) 开源；`references/feel-audio-3d-recipes.md` 与 `references/portrait-and-review-rubric.md` 中部分工程参数与公式表精炼改编自 Apache-2.0 开源文档（详见 [`references/LICENSE-APACHE-2.0.txt`](./references/LICENSE-APACHE-2.0.txt)）。
